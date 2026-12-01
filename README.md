@@ -57,11 +57,7 @@ Metrics need the app token from `pear-metrics-collector --init` in `metrics.toke
 
 Unticking the checkbox deletes the samples that are stored on this device. Closing the app keeps them.
 
-To use a local test network, start the app with its bootstrap nodes:
-
-```sh
-PEAR_METRICS_BOOTSTRAP=127.0.0.1:49737 npm start
-```
+The samples go over the DHT node of the updater swarm, so the sending does not show in the game swarm's numbers. The blind peers must be reachable on the public DHT.
 
 ## Releases
 

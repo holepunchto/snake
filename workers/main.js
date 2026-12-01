@@ -7,7 +7,6 @@ const PearMetrics = require('pear-metrics')
 const crypto = require('hypercore-crypto')
 const b4a = require('b4a')
 const path = require('bare-path')
-const env = require('bare-env')
 const { isBareKit } = require('which-runtime')
 const pkg = require('../package.json')
 
@@ -49,13 +48,14 @@ pear.updater.on('updated', () => send({ type: 'updated' }))
 const gameSwarm = new Hyperswarm()
 
 // Off until the user opts in. Needs the app token in package.json
-// (metrics.token). PEAR_METRICS_BOOTSTRAP points it at a test network.
+// (metrics.token). Sends over the updater swarm's DHT node, so the sending
+// does not show in the game swarm's numbers.
 const metrics = pkg.metrics?.token
   ? new PearMetrics({
       swarm: gameSwarm,
       storage: path.join(updaterConfig.dir, 'pear-metrics'),
       token: pkg.metrics.token,
-      bootstrap: env.PEAR_METRICS_BOOTSTRAP?.split(',')
+      dht: updaterSwarm.dht
     })
   : null
 
