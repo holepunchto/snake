@@ -51,13 +51,13 @@ npm start -- --storage /tmp/second-instance
 
 ## Metrics
 
-[pear-metrics](https://github.com/probe-lab/pear-metrics) samples the game swarm and the worker's event loop. It is off until you tick **Collect network metrics**. The choice is saved, so it stays on after a restart until you untick the box. Once a minute it stores a sample, sealed so that only the collector can read it, and sends it to the blind peers in the app token. One sample is also logged to the developer tools console of the window.
+[pear-metrics](https://github.com/probe-lab/pear-metrics) samples the game swarm, the updater swarm and the worker's event loop. It is off until you tick **Collect network metrics**. The choice is saved, so it stays on after a restart until you untick the box. Once a minute it stores a sample, sealed so that only the collector can read it, and sends it to the blind peers in the app token. One sample is also logged to the developer tools console of the window.
 
 Metrics need the app token from `pear-metrics-collector --init` in `metrics.token` in `package.json`. Without a token the checkbox does nothing.
 
 Unticking the checkbox deletes the samples that are stored on this device. Closing the app keeps them.
 
-The samples go over the DHT node of the updater swarm, so the sending does not show in the game swarm's numbers. The blind peers must be reachable on the public DHT.
+The samples go over the DHT node of the updater swarm, so the sending does not show in the game swarm's numbers. Each sample says which node sends. The blind peers must be reachable on the public DHT.
 
 ## Releases
 
