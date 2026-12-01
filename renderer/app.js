@@ -98,6 +98,8 @@ bridge.onWorkerIPC(WORKER, (data) => {
       return
     }
     game.applyPeerState(state)
+  } else if (msg.type === 'metricsSample') {
+    console.log('metrics sample', JSON.stringify(msg.sample))
   } else if (msg.type === 'update') {
     document.querySelector('#peers-count').textContent = msg.connections
   }
@@ -110,6 +112,14 @@ document.querySelector('#join-form').addEventListener('submit', joinGame)
 document.querySelector('#join-game-topic').addEventListener('input', (e) => {
   const cleaned = e.target.value.replace(/\s+/g, '')
   if (cleaned !== e.target.value) e.target.value = cleaned
+})
+// The opt-in is saved, so metrics continue after a restart until the box is unticked
+const metricsOptIn = document.querySelector('#metrics-opt-in')
+metricsOptIn.checked = localStorage.getItem('metrics-opt-in') === 'true'
+if (metricsOptIn.checked) sendToWorker({ type: 'metrics', enabled: true })
+metricsOptIn.addEventListener('change', (e) => {
+  localStorage.setItem('metrics-opt-in', String(e.target.checked))
+  sendToWorker({ type: 'metrics', enabled: e.target.checked })
 })
 document.querySelector('#leave-game').addEventListener('click', leaveGame)
 document.querySelector('#play-again').addEventListener('click', () => {

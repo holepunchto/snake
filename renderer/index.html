@@ -99,6 +99,19 @@
         margin: 1.5rem auto;
       }
 
+      #metrics-row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-top: 2.5rem;
+        cursor: pointer;
+      }
+
+      #metrics-row input {
+        all: revert;
+        accent-color: #b0d944;
+      }
+
       #loading {
         align-self: center;
       }
@@ -261,6 +274,10 @@
             title="64-character game topic (hex)"
           />
         </form>
+        <label id="metrics-row">
+          <input id="metrics-opt-in" type="checkbox" />
+          Collect network metrics
+        </label>
       </div>
       <div id="loading" class="hidden">Loading ...</div>
 

@@ -3,10 +3,13 @@ const Hyperswarm = require('hyperswarm')
 const Corestore = require('corestore')
 const goodbye = require('graceful-goodbye')
 const FramedStream = require('framed-stream')
+const PearMetrics = require('pear-metrics')
 const crypto = require('hypercore-crypto')
 const b4a = require('b4a')
 const path = require('bare-path')
+const env = require('bare-env')
 const { isBareKit } = require('which-runtime')
+const pkg = require('../package.json')
 
 // On desktop, Bare.argv starts with the executable path (argv[0]) and the
 // worker entry path (argv[1]); on mobile (BareKit) the passed args land at
@@ -44,6 +47,20 @@ pear.updater.on('updating', () => send({ type: 'updating' }))
 pear.updater.on('updated', () => send({ type: 'updated' }))
 
 const gameSwarm = new Hyperswarm()
+
+// Off until the user opts in. Needs the app token in package.json
+// (metrics.token). PEAR_METRICS_BOOTSTRAP points it at a test network.
+const metrics = pkg.metrics?.token
+  ? new PearMetrics({
+      swarm: gameSwarm,
+      storage: path.join(updaterConfig.dir, 'pear-metrics'),
+      token: pkg.metrics.token,
+      bootstrap: env.PEAR_METRICS_BOOTSTRAP?.split(',')
+    })
+  : null
+
+if (metrics) metrics.on('sample', (sample) => send({ type: 'metricsSample', sample }))
+else console.warn('pear-metrics: no token in package.json, metrics are off')
 
 let joined = null
 let announceRetry = null
@@ -140,6 +157,8 @@ pipe.on('data', async (data) => {
     for (const peer of gameSwarm.connections) {
       peer.write(msg.data)
     }
+  } else if (msg.type === 'metrics' && metrics) {
+    enqueue(() => (msg.enabled ? metrics.enable() : metrics.disable()))
   } else if (msg.type === 'applyUpdate') {
     try {
       await pear.ready()
@@ -152,6 +171,7 @@ pipe.on('data', async (data) => {
 })
 
 goodbye(async () => {
+  if (metrics) await metrics.close() // keeps the log: shutdown is not an opt-out
   await leaveGame()
   await gameSwarm.destroy()
   await updaterSwarm.destroy()

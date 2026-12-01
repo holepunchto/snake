@@ -3,6 +3,9 @@
   "productName": "Snake",
   "version": "1.0.0",
   "upgrade": "pear://huezbke3irkuyi564cpz1ncfgk39eozwqxyihes5ymyy71i5589y",
+  "metrics": {
+    "token": ""
+  },
   "description": "P2P multiplayer snake game",
   "license": "Apache-2.0",
   "author": "Holepunch Inc.",
@@ -23,12 +26,14 @@
   },
   "dependencies": {
     "b4a": "^1.6.7",
+    "bare-env": "^3.0.1",
     "corestore": "^7.9.1",
     "framed-stream": "^1.0.1",
     "graceful-goodbye": "^1.3.3",
     "hypercore-crypto": "^3.4.2",
     "hyperswarm": "^4.17.0",
     "paparam": "^1.10.0",
+    "pear-metrics": "file:../pear-metrics",
     "pear-runtime": "^1.1.4",
     "which-runtime": "^1.3.2"
   },
