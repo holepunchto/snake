@@ -53,6 +53,7 @@ const gameSwarm = new Hyperswarm()
 const metrics = pkg.metrics?.token
   ? new PearMetrics({
       swarms: { game: gameSwarm, updater: updaterSwarm },
+      version: updaterConfig.version,
       storage: path.join(updaterConfig.dir, 'pear-metrics'),
       token: pkg.metrics.token,
       dht: updaterSwarm.dht
